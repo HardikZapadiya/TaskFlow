@@ -1,4 +1,4 @@
-
+require("dotenv").config();
 //external modules
 const express = require("express");
 const bodyParser = require("body-parser");
@@ -28,7 +28,7 @@ app.use(storeRouter);
 app.use(errorPageController);
 
 //server running url + mongoose connection:
-const PORT = 1000;
+const PORT = process.env.PORT || 1000;
 mongoConnect((client) => {
   console.log("Connected To MongoDB");
   app.listen(PORT, () => {
