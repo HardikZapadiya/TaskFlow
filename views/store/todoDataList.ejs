@@ -1,0 +1,100 @@
+<%- include('../partials/head.ejs') %>
+
+    <body class="bg-gradient-to-br from-slate-900 via-indigo-900 to-purple-900 min-h-screen p-4 md:p-6 text-white">
+
+        <div class="max-w-6xl mx-auto space-y-6">
+
+            <!-- Header -->
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl md:text-3xl font-bold">🚀 TaskFlow</h1>
+
+                <div class="flex gap-2">
+                    <a href="/priority-data"
+                        class="bg-gradient-to-r from-red-500 to-pink-500 px-4 py-2 rounded-xl font-semibold">
+                        🔥 Priority
+                    </a>
+
+                    <a href="/host/add-Todo" class="bg-indigo-500 px-4 py-2 rounded-xl font-semibold">
+                        ➕ Add Task
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tasks -->
+            <div class="space-y-3">
+
+                <% if (dataArr.length===0) { %>
+                    <div class="text-center py-10 text-gray-400">
+                        No tasks found 😕
+                    </div>
+                    <% } %>
+
+                        <% dataArr.forEach((todo)=> { %>
+
+                            <!-- CARD -->
+                            <div class="bg-white/10 backdrop-blur-lg p-4 rounded-xl shadow-md 
+                grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr] 
+                items-center gap-4">
+
+                                <!-- TASK -->
+                                <div class="text-center md:text-left">
+                                    <h2 class="font-semibold truncate">
+                                        <%= todo.taskName %>
+                                    </h2>
+                                    <p class="text-sm text-gray-300">📅 <%= todo.date %>
+                                    </p>
+                                </div>
+
+                                <!-- PRIORITY (FIXED HEIGHT CENTERED) -->
+                                <div class="flex justify-center items-center h-12">
+
+                                    <% if (todo.priority==="High" ) { %>
+                                        <div
+                                            class="w-24 h-9 flex items-center justify-center rounded-full bg-red-500/30 text-red-200 text-sm">
+                                            🔴 High
+                                        </div>
+                                        <% } else if (todo.priority==="Medium" ) { %>
+                                            <div
+                                                class="w-24 h-9 flex items-center justify-center rounded-full bg-yellow-400/30 text-yellow-200 text-sm">
+                                                🟡 Medium
+                                            </div>
+                                            <% } else { %>
+                                                <div
+                                                    class="w-24 h-9 flex items-center justify-center rounded-full bg-green-400/30 text-green-200 text-sm">
+                                                    🟢 Low
+                                                </div>
+                                                <% } %>
+
+                                </div>
+
+                                <!-- ACTIONS -->
+                                <div class="flex justify-center md:justify-end gap-2 items-center">
+
+                                    <a href="/host/updateTodo/<%= todo._id %>"
+                                        class="w-20 h-9 flex items-center justify-center bg-blue-500 rounded-lg text-sm">
+                                        Edit
+                                    </a>
+
+                                    <form action="/host/delete-data/<%= todo._id %>" method="POST">
+
+                                        <button
+                                            class="w-20 h-9 flex items-center justify-center bg-red-500 rounded-lg text-sm">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                            <% }) %>
+
+            </div>
+
+
+        </div>
+
+    </body>
+
+    </html>

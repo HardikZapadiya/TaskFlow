@@ -1,0 +1,130 @@
+<%- include('../partials/head.ejs') %>
+
+    <body class="bg-gradient-to-br from-slate-900 via-indigo-900 to-purple-900 min-h-screen text-white">
+
+        <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-6">
+
+
+            <!-- 🔥 Header -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold">✏️ Edit Task</h1>
+                    <p class="text-gray-300 text-sm">Update your task details</p>
+                </div>
+
+                <a href="/todo-details"
+                    class="bg-white/10 backdrop-blur-lg px-4 py-2 rounded-xl hover:bg-white/20 transition text-sm md:text-base">
+                    📋 Back to Tasks
+                </a>
+
+            </div>
+
+            <!-- 🔥 Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <!-- LEFT: FORM -->
+                <div class="bg-white/10 backdrop-blur-xl p-6 rounded-2xl shadow-xl">
+
+                    <form action="/host/updateTodo/<%= todo._id %>" method="POST" class="space-y-5">
+
+                        <!-- Task -->
+                        <div>
+                            <label class="text-gray-300 text-sm">Task</label>
+                            <input type="text" name="taskName" value="<%= todo.taskName %>" required class="w-full mt-1 px-4 py-2 rounded-lg bg-white/10 border border-white/20 
+          focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm">
+                        </div>
+
+                        <!-- Date -->
+                        <div>
+                            <label class="text-gray-300 text-sm">Date</label>
+                            <input type="date" name="date" value="<%= todo.date %>" required class="w-full mt-1 px-4 py-2 rounded-lg bg-white/10 border border-white/20 
+          focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm">
+                        </div>
+
+                        <!-- Priority -->
+                        <div>
+                            <label class="text-gray-300 text-sm mb-2 block">Priority</label>
+
+                            <div class="grid grid-cols-3 gap-2">
+
+                                <label>
+                                    <input type="radio" name="priority" value="Low" class="hidden peer"
+                                        <%=todo.priority==="Low" ? "checked" : "" %>>
+                                    <div class="h-10 flex items-center justify-center rounded-lg border border-white/20 text-sm
+              peer-checked:bg-green-500 peer-checked:text-white hover:bg-green-500/30 transition">
+                                        🟢 Low
+                                    </div>
+                                </label>
+
+                                <label>
+                                    <input type="radio" name="priority" value="Medium" class="hidden peer"
+                                        <%=todo.priority==="Medium" ? "checked" : "" %>>
+                                    <div class="h-10 flex items-center justify-center rounded-lg border border-white/20 text-sm
+              peer-checked:bg-yellow-400 peer-checked:text-black hover:bg-yellow-400/30 transition">
+                                        🟡 Medium
+                                    </div>
+                                </label>
+
+                                <label>
+                                    <input type="radio" name="priority" value="High" class="hidden peer"
+                                        <%=todo.priority==="High" ? "checked" : "" %>>
+                                    <div class="h-10 flex items-center justify-center rounded-lg border border-white/20 text-sm
+              peer-checked:bg-red-500 peer-checked:text-white hover:bg-red-500/30 transition">
+                                        🔴 High
+                                    </div>
+                                </label>
+
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-3">
+
+                            <button class="w-full py-2.5 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 
+          font-semibold hover:scale-105 transition">
+                                💾 Update
+                            </button>
+
+                            <a href="/todo-details"
+                                class="w-full text-center py-2.5 rounded-lg bg-gray-300 text-gray-800 hover:bg-gray-400 transition">
+                                ❌ Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- RIGHT: INFO PANEL -->
+                <div class="bg-white/10 backdrop-blur-xl p-6 rounded-2xl shadow-xl flex flex-col justify-between">
+
+                    <div>
+                        <h2 class="text-xl font-semibold mb-4">🛠 Editing Tips</h2>
+
+                        <ul class="space-y-3 text-gray-300 text-sm">
+                            <li>✔ Keep task names clear</li>
+                            <li>✔ Update deadline if needed</li>
+                            <li>✔ Adjust priority based on urgency</li>
+                            <li>✔ Save changes regularly</li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6">
+                        <h3 class="text-sm text-gray-400">Reminder</h3>
+                        <p class="mt-2 text-sm italic text-gray-200">
+                            "Small updates lead to big progress."
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </body>
+
+    </html>

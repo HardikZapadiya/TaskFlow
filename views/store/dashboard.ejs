@@ -1,0 +1,110 @@
+<%- include('../partials/head.ejs') %>
+
+    <body class="bg-gradient-to-br from-slate-900 via-indigo-900 to-purple-900 min-h-screen text-white">
+
+        <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-10">
+
+            <!-- 🔥 HERO SECTION -->
+            <div class="text-center space-y-4">
+
+                <h1 class="text-3xl md:text-5xl font-bold tracking-wide">
+                    🚀 TaskFlow
+                </h1>
+
+                <p class="text-gray-300 max-w-xl mx-auto">
+                    Organize your work, boost productivity, and manage tasks smarter.
+                </p>
+
+                <div class="flex justify-center gap-3 flex-wrap mt-4">
+                    <a href="/host/add-Todo"
+                        class="bg-indigo-500 px-5 py-2.5 rounded-xl font-semibold hover:bg-indigo-600 transition">
+                        ➕ Create Task
+                    </a>
+
+                    <a href="/todo-details" class="bg-white/10 px-5 py-2.5 rounded-xl hover:bg-white/20 transition">
+                        📋 View Tasks
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- 🔥 STATS CARDS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+                <div class="bg-white/10 p-6 rounded-2xl shadow-xl text-center hover:scale-105 transition">
+                    <p class="text-gray-300">Total Tasks</p>
+                    <h2 class="text-4xl font-bold mt-2">
+                        <%= total %>
+                    </h2>
+                </div>
+
+                <div class="bg-red-500/20 p-6 rounded-2xl shadow-xl text-center hover:scale-105 transition">
+                    <p class="text-red-200">High Priority</p>
+                    <h2 class="text-4xl font-bold mt-2">
+                        <%= dataArr.filter(t=> t.priority === "High").length %>
+                    </h2>
+                </div>
+
+                <div class="bg-yellow-400/20 p-6 rounded-2xl shadow-xl text-center hover:scale-105 transition">
+                    <p class="text-yellow-200">Medium Priority</p>
+                    <h2 class="text-4xl font-bold mt-2">
+                        <%= dataArr.filter(t=> t.priority === "Medium").length %>
+                    </h2>
+                </div>
+
+            </div>
+
+            <!-- 🔥 RECENT TASKS (NOT DOMINATING) -->
+            <div class="space-y-4">
+
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl font-semibold">🕒 Recent Tasks</h2>
+                    <a href="/todo-details" class="text-sm text-gray-300 hover:text-white">
+                        View all →
+                    </a>
+                </div>
+
+                <div class="grid gap-3">
+
+                    <% dataArr.slice(0,5).forEach(todo=> { %>
+
+                        <div
+                            class="bg-white/10 p-4 rounded-xl flex justify-between items-center hover:bg-white/20 transition">
+
+                            <!-- LEFT -->
+                            <div>
+                                <p class="font-semibold">
+                                    <%= todo.taskName %>
+                                </p>
+                                <p class="text-sm text-gray-300">📅 <%= todo.date %>
+                                </p>
+                            </div>
+
+                            <!-- RIGHT -->
+                            <div>
+                                <% if (todo.priority==="High" ) { %>
+                                    <span class="px-3 py-1 bg-red-500/30 text-red-200 rounded-full text-sm">🔴
+                                        High</span>
+                                    <% } else if (todo.priority==="Medium" ) { %>
+                                        <span class="px-3 py-1 bg-yellow-400/30 text-yellow-200 rounded-full text-sm">🟡
+                                            Medium</span>
+                                        <% } else { %>
+                                            <span
+                                                class="px-3 py-1 bg-green-400/30 text-green-200 rounded-full text-sm">🟢
+                                                Low</span>
+                                            <% } %>
+                            </div>
+
+                        </div>
+
+                        <% }) %>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </body>
+
+    </html>
